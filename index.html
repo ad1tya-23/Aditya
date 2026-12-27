@@ -3,236 +3,539 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aditya Rahangdale — Portfolio</title>
+  <title>Aditya Rahangdale — Electrical Engineering, Web & Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #111111;
-      --surface: #181818;
-      --border: #2a2a2a;
-      --text: #f2f2f2;
-      --muted: #9a9a9a;
-      --accent: #e5e5e5;
+      --bg: #0f0f10;
+      --bg-elevated: #171719;
+      --border: #26262a;
+      --border-hover: #3f3f46;
+      --text: #f4f4f5;
+      --text-soft: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #d4f259; /* subtle lime-yellow pop inspired by playful modern portfolios */
+      --radius: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       background-color: var(--bg);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--text);
-      font-family: 'Inter', sans-serif;
-      line-height: 1.6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
       padding: 0 24px;
     }
 
-    .container {
-      max-width: 820px;
+    .wrap {
+      max-width: 900px;
       margin: 0 auto;
     }
 
-    /* Top Nav */
+    /* Navigation */
     nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 15, 16, 0.78);
+      border-bottom: 1px solid rgba(38, 38, 42, 0.6);
+      padding: 18px 0;
+      margin: 0 -24px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 32px 0;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
     }
 
-    nav a {
-      color: var(--muted);
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
       text-decoration: none;
-      margin-left: 20px;
-      transition: color 0.2s;
+      font-weight: 500;
     }
-    nav a:hover { color: var(--text); }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
 
     /* Hero */
     header {
-      padding: 80px 0 60px;
+      padding: 96px 0 72px;
       border-bottom: 1px solid var(--border);
     }
 
-    .tag {
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin-bottom: 18px;
-      display: block;
-    }
-
-    h1 {
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
       margin-bottom: 24px;
     }
 
-    .subtitle {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 580px;
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 4.9rem);
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+      margin-bottom: 28px;
+    }
+
+    h1 span.dim {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero-copy {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--text-soft);
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .hero-copy strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-soft);
+      background: var(--bg-elevated);
     }
 
     /* Sections */
     section {
-      padding: 56px 0;
+      padding: 72px 0;
       border-bottom: 1px solid var(--border);
     }
 
-    .project-item {
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-      transition: transform 0.2s ease;
-    }
-    .project-item:last-child { border-bottom: none; }
-    .project-item:hover { transform: translateX(6px); }
-
-    .project-title {
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-    .project-desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-    .project-year {
+      margin-bottom: 32px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
     }
 
-    /* Capabilities Grid */
-    .grid {
+    /* Interactive Project Rows */
+    .work-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-      margin-top: 12px;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 26px 20px;
+      margin: 0 -20px;
+      border-radius: var(--radius);
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .work-row:last-child {
+      border-bottom: none;
+    }
+
+    .work-row:hover {
+      background: var(--bg-elevated);
+      transform: translateX(6px);
+      border-bottom-color: transparent;
+    }
+
+    .work-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .work-arrow {
+      font-size: 1rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .work-row:hover .work-arrow {
+      transform: translate(3px, -3px);
+      color: var(--accent);
+    }
+
+    .work-desc {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      max-width: 600px;
+    }
+
+    .work-meta {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Bento Grid for Capabilities */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
     }
 
     .card {
-      background: var(--surface);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      padding: 22px;
-      border-radius: 6px;
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+    }
+
+    .card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: block;
+    }
+
     .card h3 {
-      font-size: 1rem;
+      font-size: 1.1rem;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
     }
+
     .card p {
-      color: var(--muted);
       font-size: 0.9rem;
+      color: var(--text-soft);
     }
 
     /* Footer */
     footer {
-      padding: 64px 0 80px;
+      padding: 80px 0 64px;
     }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      margin-top: 20px;
+
+    .footer-cta {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 32px;
     }
-    .contact-links a {
+
+    .footer-cta a {
       color: var(--text);
       text-decoration: none;
-      font-size: 1.1rem;
-      font-weight: 600;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2px;
-      transition: border-color 0.2s;
+      border-bottom: 2px solid var(--border);
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
-    .contact-links a:hover { border-color: var(--text); }
+
+    .footer-cta a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .socials a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-elevated);
+      transition: all 0.2s ease;
+    }
+
+    .socials a:hover {
+      color: var(--bg);
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .work-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .work-meta {
+        text-align: left;
+      }
+      .nav-links a.hide-sm {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <span>ADITYA.</span>
-      <div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="status-dot"></span>
+        <span>ADITYA RAHANGDALE</span>
+      </a>
+      <div class="nav-links">
         <a href="#work">Work</a>
-        <a href="#skills">Skills</a>
+        <a href="#capabilities" class="hide-sm">Capabilities</a>
         <a href="#contact">Contact</a>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <header>
-      <span class="tag">Electrical Engineering · Web · Design</span>
-      <h1>Aditya Rahangdale</h1>
-      <p class="subtitle">
-        Undergrad Electrical Engineering student at Government College of Engineering, Chhatrapati Sambhajinagar. I build clean web portals, digital graphics, and practical student tools.
+  <div class="wrap">
+    <header class="reveal">
+      <div class="eyebrow">
+        <span>Chhatrapati Sambhajinagar, IN</span>
+        <span id="clock">--:-- IST</span>
+      </div>
+      <h1>
+        Building clean web<br />
+        <span class="dim">&amp; engineering tools.</span>
+      </h1>
+      <p class="hero-copy">
+        I’m <strong>Aditya Rahangdale</strong>, an Electrical Engineering undergraduate at <strong>Government College of Engineering (GECA)</strong>. I design mobile-friendly student portals, digital graphics, and practical web experiences.
       </p>
+      <div class="pill-row">
+        <span class="pill">Electrical Engineering</span>
+        <span class="pill">Web Development</span>
+        <span class="pill">Firebase &amp; GitHub</span>
+        <span class="pill">Visual Design</span>
+      </div>
     </header>
 
-    <section id="work">
-      <span class="tag">01 / Selected Work</span>
-      <div class="project-item">
-        <div>
-          <div class="project-title">GECA EE Department Portal</div>
-          <div class="project-desc">Mobile-responsive department hub, Semester IV syllabus, and Firebase-backed attendance tracker (eepgeca.weebly.com).</div>
-        </div>
-        <div class="project-year">2026</div>
+    <section id="work" class="reveal">
+      <div class="section-head">
+        <span>01 / Selected Work</span>
+        <span>2025 — 2026</span>
       </div>
 
-      <div class="project-item">
-        <div>
-          <div class="project-title">Digital Graphics & Branding</div>
-          <div class="project-desc">Promotional graphics for EESA, custom sports posters, and visual identity for geca confession 3.0.</div>
-        </div>
-        <div class="project-year">2026</div>
-      </div>
+      <div class="work-list">
+        <a class="work-row" href="https://eepgeca.weebly.com" target="_blank" rel="noopener">
+          <div>
+            <div class="work-title">
+              GECA EE Department Portal
+              <span class="work-arrow">↗</span>
+            </div>
+            <p class="work-desc">
+              Mobile-responsive department hub featuring Semester IV syllabus, student resources, and a Firebase-backed attendance tracker.
+            </p>
+          </div>
+          <div class="work-meta">Web · Firebase<br />2026</div>
+        </a>
 
-      <div class="project-item">
-        <div>
-          <div class="project-title">Consumer Psychology Certification</div>
-          <div class="project-desc">Completed 8-week NPTEL / SWAYAM certification course covering consumer behavior and decision-making.</div>
-        </div>
-        <div class="project-year">2026</div>
+        <a class="work-row" href="#contact">
+          <div>
+            <div class="work-title">
+              Digital Graphics &amp; Visual Branding
+              <span class="work-arrow">↗</span>
+            </div>
+            <p class="work-desc">
+              Promotional graphics for EESA, custom sports posters, realistic photo edits, and visual identity for geca confession 3.0.
+            </p>
+          </div>
+          <div class="work-meta">Design · Media<br />2026</div>
+        </a>
+
+        <a class="work-row" href="#contact">
+          <div>
+            <div class="work-title">
+              Consumer Psychology Certification
+              <span class="work-arrow">↗</span>
+            </div>
+            <p class="work-desc">
+              Completed 8-week NPTEL / SWAYAM certification course covering consumer behavior, decision-making, and problem recognition.
+            </p>
+          </div>
+          <div class="work-meta">Certification<br />2026</div>
+        </a>
       </div>
     </section>
 
-    <section id="skills">
-      <span class="tag">02 / Capabilities</span>
-      <div class="grid">
+    <section id="capabilities" class="reveal">
+      <div class="section-head">
+        <span>02 / Capabilities</span>
+        <span>What I Do</span>
+      </div>
+
+      <div class="bento">
         <div class="card">
-          <h3>Web & Hosting</h3>
-          <p>HTML, CSS, JavaScript, Firebase Auth & Firestore, GitHub Pages, and Weebly.</p>
+          <span class="card-num">01</span>
+          <h3>Web &amp; Hosting</h3>
+          <p>Clean HTML/CSS/JS interfaces, responsive layouts, Firebase Auth &amp; Firestore, GitHub Pages, and Weebly.</p>
         </div>
         <div class="card">
-          <h3>Engineering</h3>
-          <p>Circuit Analysis, Engineering Fundamentals, C Programming, and technical documentation.</p>
+          <span class="card-num">02</span>
+          <h3>Engineering Core</h3>
+          <p>Electrical circuit analysis (nodal &amp; supernode), engineering fundamentals, C programming, and structured documentation.</p>
         </div>
         <div class="card">
-          <h3>Creative & Media</h3>
-          <p>AI image generation/editing, poster & logo design, and social media page management.</p>
+          <span class="card-num">03</span>
+          <h3>Creative &amp; Social</h3>
+          <p>Posters, logos, AI-assisted image editing with natural results, and managing campus community pages.</p>
         </div>
       </div>
     </section>
 
-    <footer id="contact">
-      <span class="tag">03 / Get in Touch</span>
-      <h2 style="font-size: 2rem; letter-spacing: -0.03em;">Let's build something.</h2>
-      <div class="contact-links">
-        <a href="mailto:your-email@example.com">Email</a>
-        <a href="https://github.com/yourusername" target="_blank">GitHub</a>
-        <a href="https://instagram.com/yourusername" target="_blank">Instagram</a>
-        <a href="https://eepgeca.weebly.com" target="_blank">EE Portal</a>
+    <footer id="contact" class="reveal">
+      <div class="section-head">
+        <span>03 / Contact</span>
+        <span>Open to collaborate</span>
+      </div>
+      <div class="footer-cta">
+        Say hi — <a href="mailto:your-email@example.com">email me</a>.
+      </div>
+      <div class="socials">
+        <a href="https://github.com/ad1tya-23" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://eepgeca.weebly.com" target="_blank" rel="noopener">EE Portal ↗</a>
+        <a href="https://instagram.com/yourusername" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Aditya Rahangdale</span>
+        <span>Built on GitHub Pages</span>
       </div>
     </footer>
   </div>
+
+  <script>
+    // Live IST Clock
+    function updateClock() {
+      const now = new Date();
+      const ist = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      }).format(now);
+      document.getElementById('clock').textContent = ist.toUpperCase() + ' IST';
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Smooth Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
