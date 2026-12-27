@@ -402,66 +402,91 @@
   </main>
 
   <script>
-    // Converts profile.jpg into the cyan/white stippled particle portrait
-    const canvas = document.getElementById('particleCanvas');
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    img.src = 'profile.jpg.jpeg';
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.src = 'profile.jpg.jpeg';
 
-    img.onload = function () {
-      const w = canvas.width;
-      const h = canvas.height;
+  img.onload = function () {
+    // High resolution canvas for crisp facial detail
+    const w = 680;
+    const h = 760;
+    canvas.width = w;
+    canvas.height = h;
 
-      const off = document.createElement('canvas');
-      off.width = w;
-      off.height = h;
-      const octx = off.getContext('2d');
+    const off = document.createElement('canvas');
+    off.width = w;
+    off.height = h;
+    const octx = off.getContext('2d');
 
-      // Crop & center image nicely
-      const scale = Math.max(w / img.width, h / img.height);
-      const sw = w / scale;
-      const sh = h / scale;
-      const sx = (img.width - sw) / 2;
-      const sy = Math.max(0, (img.height - sh) * 0.25);
-      octx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+    // Fill background black so edges blend cleanly
+    octx.fillStyle = '#000';
+    octx.fillRect(0, 0, w, h);
 
-      const pixels = octx.getImageData(0, 0, w, h).data;
-      ctx.clearRect(0, 0, w, h);
+    // Frame head + shoulders tightly like the reference
+    const scale = Math.max(w / img.width, h / img.height) * 1.12;
+    const sw = img.width * scale;
+    const sh = img.height * scale;
+    const sx = (w - sw) / 2;
+    const sy = (h - sh) * 0.28;
+    octx.drawImage(img, sx, sy, sw, sh);
 
-      // Draw stippled dots based on brightness
-      const step = 3;
-      for (let y = 0; y < h; y += step) {
-        for (let x = 0; x < w; x += step) {
-          const i = (y * w + x) * 4;
-          const r = pixels[i];
-          const g = pixels[i + 1];
-          const b = pixels[i + 2];
-          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    const pixels = octx.getImageData(0, 0, w, h).data;
+    ctx.clearRect(0, 0, w, h);
 
-          // Fade out dark background edges
-          const dx = (x - w / 2) / (w / 2);
-          const dy = (y - h * 0.48) / (h * 0.52);
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const vignette = Math.max(0, 1 - dist * 0.92);
+    // Dense stippling (much sharper & brighter than before)
+    const step = 2;
+    for (let y = 0; y < h; y += step) {
+      for (let x = 0; x < w; x += step) {
+        const i = (y * w + x) * 4;
+        const r = pixels[i];
+        const g = pixels[i + 1];
+        const b = pixels[i + 2];
 
-          const intensity = lum * vignette;
+        // Perceived brightness
+        let lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-          if (intensity > 0.16 && Math.random() < intensity * 0.95) {
-            // Mix bright white highlights with teal midtones
-            const isTeal = intensity < 0.55 || Math.random() < 0.48;
-            const alpha = Math.min(1, intensity * 1.15);
-            ctx.fillStyle = isTeal
-              ? `rgba(52, 194, 203, ${alpha})`
-              : `rgba(235, 248, 250, ${alpha})`;
+        // Boost contrast & midtones so face and sweater pop clearly
+        lum = Math.pow(lum, 0.72);
+        lum = Math.max(0, Math.min(1, (lum - 0.18) * 1.55));
 
-            const jx = x + (Math.random() - 0.5) * 2.2;
-            const jy = y + (Math.random() - 0.5) * 2.2;
-            const size = intensity > 0.68 ? 1.8 : 1.25;
-            ctx.fillRect(jx, jy, size, size);
+        if (lum < 0.06) continue;
+
+        // Soft fade only on left/right edges and very top (keep shoulders solid!)
+        const edgeX = Math.min(x / (w * 0.12), (w - x) / (w * 0.12), 1);
+        const edgeTop = Math.min(y / (h * 0.08), 1);
+        const mask = Math.max(0, edgeX * edgeTop);
+
+        const density = lum * mask;
+        if (Math.random() < density * 1.15) {
+          // Bright highlights = crisp white-cyan; midtones = rich teal
+          const isHighlight = lum > 0.62 && Math.random() < 0.65;
+          const alpha = Math.min(1, 0.35 + lum * 0.75) * mask;
+
+          ctx.fillStyle = isHighlight
+            ? `rgba(220, 250, 252, ${alpha})`
+            : `rgba(52, 198, 208, ${alpha})`;
+
+          // Tight dot jitter so features stay sharp
+          const jx = x + (Math.random() - 0.5) * 1.4;
+          const jy = y + (Math.random() - 0.5) * 1.4;
+          const size = lum > 0.7 ? 1.85 : 1.35;
+          ctx.fillRect(jx, jy, size, size);
+
+          // Extra sparkle layer on edges for that grainy disintegration look
+          if (lum > 0.35 && Math.random() < 0.18) {
+            ctx.fillStyle = `rgba(52, 198, 208, ${alpha * 0.55})`;
+            ctx.fillRect(
+              x + (Math.random() - 0.5) * 14,
+              y + (Math.random() - 0.5) * 14,
+              1.1,
+              1.1
+            );
           }
         }
       }
-    };
-  </script>
+    }
+  };
+</script>
 </body>
 </html>
